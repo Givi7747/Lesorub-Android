@@ -17,7 +17,10 @@ jobs:
 
       - name: Unpack game
         run: unzip -q Lesorub_Android_GitHub_ready.zip -d source
-
+      - name: Enable Kotlin
+        run: |
+          sed -i "/id 'com.android.application' version '8.7.3' apply false/a\    id 'org.jetbrains.kotlin.android' version '2.0.21' apply false" source/Lesorub_Android/build.gradle
+          sed -i "/id 'com.android.application'/a\    id 'org.jetbrains.kotlin.android'" source/Lesorub_Android/app/build.gradle
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
