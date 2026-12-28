@@ -1,3 +1,4 @@
+
 name: Build Lesorub APK
 
 on:
@@ -17,20 +18,22 @@ jobs:
       - name: Unpack game
         run: unzip -q Lesorub_Android_GitHub_ready.zip -d source
 
-      - uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+          packages: ''
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
